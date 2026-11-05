@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 env:
   SOURCE_REPO: daniel9202/culture-governance-observer
-  SOURCE_REF: staging
+  SOURCE_REF: beta
   BETA_URL: https://daniel9202.github.io/culture-governance-observer-beta
 jobs:
   check:
@@ -21,7 +21,7 @@ jobs:
       sha: ${{ steps.check.outputs.sha }}
       changed: ${{ steps.check.outputs.changed }}
     steps:
-      - name: Compare staging with the deployed version
+      - name: Compare beta with the deployed version
         id: check
         run: |
           sha=$(git ls-remote "https://github.com/$SOURCE_REPO.git" "refs/heads/$SOURCE_REF" | cut -f1)
